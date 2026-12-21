@@ -1,0 +1,422 @@
+{
+  "New Business": [
+    [
+      "Policyholder",
+      [
+        [
+          "Full name",
+          "text",
+          "Rahul Sharma",
+          1
+        ],
+        [
+          "Date of birth",
+          "date",
+          "1988-03-15",
+          1
+        ],
+        [
+          "Email",
+          "email",
+          "rahul.sharma@example.com",
+          1
+        ],
+        [
+          "Mobile number",
+          "tel",
+          "9876543210",
+          1
+        ],
+        [
+          "City",
+          "text",
+          "Hyderabad",
+          1
+        ],
+        [
+          "PIN code",
+          "text",
+          "500032",
+          0
+        ]
+      ]
+    ],
+    [
+      "Vehicle",
+      [
+        [
+          "Registration number",
+          "text",
+          "TS09AB1234",
+          1
+        ],
+        [
+          "Manufacturer",
+          "select",
+          "Hyundai|Maruti Suzuki|Tata|Honda|Other",
+          1
+        ],
+        [
+          "Model",
+          "text",
+          "Creta",
+          1
+        ],
+        [
+          "Manufacturing year",
+          "number",
+          "2023",
+          1
+        ],
+        [
+          "Fuel type",
+          "select",
+          "Petrol|Diesel|Electric|CNG|Hybrid",
+          1
+        ],
+        [
+          "IDV (INR)",
+          "number",
+          "1000000",
+          1
+        ]
+      ]
+    ],
+    [
+      "Coverage",
+      [
+        [
+          "Policy type",
+          "select",
+          "Comprehensive|Third-party only|Standalone own damage",
+          1
+        ],
+        [
+          "Zero depreciation",
+          "checkbox",
+          "true",
+          0
+        ],
+        [
+          "Engine protection",
+          "checkbox",
+          "false",
+          0
+        ],
+        [
+          "Roadside assistance",
+          "checkbox",
+          "true",
+          0
+        ],
+        [
+          "Policy start date",
+          "date",
+          "2027-01-01",
+          1
+        ],
+        [
+          "Previous insurer",
+          "text",
+          "ABC General Insurance",
+          0
+        ]
+      ]
+    ],
+    [
+      "Documents & review",
+      []
+    ]
+  ],
+  "MTA": [
+    [
+      "Policy lookup",
+      [
+        [
+          "Policy number",
+          "text",
+          "MOTOR-2026-00125",
+          1
+        ],
+        [
+          "Policyholder name",
+          "text",
+          "Rahul Sharma",
+          1
+        ],
+        [
+          "Vehicle registration",
+          "text",
+          "TS09AB1234",
+          1
+        ],
+        [
+          "Policy expiry",
+          "date",
+          "2027-12-31",
+          1
+        ]
+      ]
+    ],
+    [
+      "Adjustment details",
+      [
+        [
+          "Adjustment type",
+          "select",
+          "Address change|Vehicle replacement|Add driver|Remove driver|Change coverage|Change vehicle usage",
+          1
+        ],
+        [
+          "Effective date",
+          "date",
+          "2027-01-15",
+          1
+        ],
+        [
+          "Reason for change",
+          "textarea",
+          "Relocation to a new address",
+          1
+        ],
+        [
+          "Requested new details",
+          "textarea",
+          "New address: Gachibowli, Hyderabad",
+          1
+        ]
+      ]
+    ],
+    [
+      "Contact & evidence",
+      [
+        [
+          "Contact email",
+          "email",
+          "rahul.sharma@example.com",
+          1
+        ],
+        [
+          "Supporting document reference",
+          "text",
+          "",
+          0
+        ],
+        [
+          "Additional notes",
+          "textarea",
+          "",
+          0
+        ]
+      ]
+    ],
+    [
+      "Documents & review",
+      []
+    ]
+  ],
+  "Claims": [
+    [
+      "Policy & contact",
+      [
+        [
+          "Policy number",
+          "text",
+          "MOTOR-2026-00125",
+          1
+        ],
+        [
+          "Policyholder name",
+          "text",
+          "Rahul Sharma",
+          1
+        ],
+        [
+          "Vehicle registration",
+          "text",
+          "TS09AB1234",
+          1
+        ],
+        [
+          "Contact number",
+          "tel",
+          "9876543210",
+          1
+        ]
+      ]
+    ],
+    [
+      "Incident",
+      [
+        [
+          "Incident date",
+          "date",
+          "2026-12-20",
+          1
+        ],
+        [
+          "Incident type",
+          "select",
+          "Accident|Theft|Fire|Flood / natural event|Glass damage|Other",
+          1
+        ],
+        [
+          "Incident location",
+          "text",
+          "Hyderabad, Telangana",
+          1
+        ],
+        [
+          "Incident description",
+          "textarea",
+          "Minor collision while parking; rear bumper damaged.",
+          1
+        ]
+      ]
+    ],
+    [
+      "Damage details",
+      [
+        [
+          "Vehicle condition",
+          "select",
+          "Drivable|Not drivable|Stolen|Unknown",
+          1
+        ],
+        [
+          "Injuries reported",
+          "select",
+          "No|Yes|Unknown",
+          1
+        ],
+        [
+          "Estimated damage (INR)",
+          "number",
+          "15000",
+          0
+        ],
+        [
+          "FIR reference",
+          "text",
+          "",
+          0
+        ],
+        [
+          "Preferred garage",
+          "text",
+          "",
+          0
+        ]
+      ]
+    ],
+    [
+      "Documents & review",
+      []
+    ]
+  ],
+  "Renewal": [
+    [
+      "Existing policy",
+      [
+        [
+          "Policy number",
+          "text",
+          "MOTOR-2026-00125",
+          1
+        ],
+        [
+          "Policyholder name",
+          "text",
+          "Rahul Sharma",
+          1
+        ],
+        [
+          "Vehicle registration",
+          "text",
+          "TS09AB1234",
+          1
+        ],
+        [
+          "Policy expiry date",
+          "date",
+          "2026-12-31",
+          1
+        ]
+      ]
+    ],
+    [
+      "Renewal details",
+      [
+        [
+          "Renewal start date",
+          "date",
+          "2027-01-01",
+          1
+        ],
+        [
+          "Coverage type",
+          "select",
+          "Comprehensive|Third-party only|Standalone own damage",
+          1
+        ],
+        [
+          "Claims during policy term",
+          "select",
+          "No|Yes",
+          1
+        ],
+        [
+          "NCB claimed (%)",
+          "number",
+          "20",
+          0
+        ],
+        [
+          "Vehicle IDV (INR)",
+          "number",
+          "1000000",
+          1
+        ]
+      ]
+    ],
+    [
+      "Add-ons & contact",
+      [
+        [
+          "Zero depreciation",
+          "checkbox",
+          "true",
+          0
+        ],
+        [
+          "Roadside assistance",
+          "checkbox",
+          "true",
+          0
+        ],
+        [
+          "Engine protection",
+          "checkbox",
+          "false",
+          0
+        ],
+        [
+          "Contact email",
+          "email",
+          "rahul.sharma@example.com",
+          1
+        ],
+        [
+          "Renewal comments",
+          "textarea",
+          "",
+          0
+        ]
+      ]
+    ],
+    [
+      "Documents & review",
+      []
+    ]
+  ]
+}
