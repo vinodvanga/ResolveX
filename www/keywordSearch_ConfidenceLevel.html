@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Keyword Search Confidence</title>
+  <style>
+    :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#1c3048;background:#f3f6fb}
+    *{box-sizing:border-box}body{margin:0}
+    main{max-width:1120px;margin:auto;padding:22px}
+    header{background:#0b2853;color:white;border-radius:18px;padding:23px 30px;display:flex;justify-content:space-between;align-items:center}
+    h1{font-size:22px;margin:0}a{color:#0963b2}
+    header a{color:white;text-decoration:none;border:1px solid #6687ae;border-radius:8px;padding:8px 12px}
+    .panel{background:white;border:1px solid #dbe5f0;border-radius:16px;padding:25px;margin-top:22px}
+    .muted{color:#63758b}
+    table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:12px;border-bottom:1px solid #e5edf4;vertical-align:top}
+    th{background:#f7f9fc;color:#536b83;font-size:13px}
+    td{overflow-wrap:anywhere}
+    .score{font-weight:700}
+    .bar{height:8px;background:#e5edf4;border-radius:99px;margin-top:6px;overflow:hidden}
+    .bar span{display:block;height:100%;background:#0963b2}
+    #status{min-height:20px}
+    th .muted{font-weight:400}
+    tr.group-start td{border-top:2px solid #c5d3e2}
+    td.policy-cell{background:#fbfcfe}
+    @media(max-width:700px){main{padding:12px}.panel{padding:12px;overflow-x:auto}table{min-width:760px}header{padding:18px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Keyword Search Confidence</h1>
+      <a href="/">Back to portal</a>
+    </header>
+    <section class="panel">
+      <p class="muted">Confidence is the percentage of unique meaningful policy-field words found in the extracted text. The policy score uses all uploaded documents together. Each document also has its own score.</p>
+      <p id="status" class="muted" role="status">Loading confidence results...</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Policy reference</th>
+            <th>Confidence score<br><span class="muted">all documents for the policy</span></th>
+            <th>Uploaded documents</th>
+            <th>Confidence score<br><span class="muted">per document</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+  <script>
+    const escapeText = value => String(value || '').replace(/[&<>"']/g, character => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[character]));
+
+    async function loadConfidence() {
+      const status = document.getElementById('status');
+      const tbody = document.getElementById('rows');
+      try {
+        const response = await fetch('/api/search-confidence');
+        const results = await response.json();
+        if (!response.ok) throw new Error(results.error || 'Could not load confidence results');
+        if (!results.length) {
+          status.textContent = 'No uploaded documents found.';
+          tbody.innerHTML = '<tr><td colspan="4">No policy documents are available.</td></tr>';
+          return;
+        }
+        const policies = new Map();
+        results.forEach(result => {
+          if (!policies.has(result.policy_reference)) policies.set(result.policy_reference, []);
+          policies.get(result.policy_reference).push(result);
+        });
+        status.textContent = policies.size + ' policy(ies), ' + results.length + ' uploaded document(s).';
+        const scoreCell = (value, extraClass) => {
+          const score = Number(value || 0).toFixed(1);
+          return '<td' + (extraClass ? ' class="' + extraClass + '"' : '') + '><span class="score">' + score + '%</span>' +
+            '<div class="bar" aria-hidden="true"><span style="width:' + Math.min(100, Number(score)) + '%"></span></div></td>';
+        };
+        tbody.innerHTML = Array.from(policies.values()).map(documents => {
+          const first = documents[0];
+          const targetWords = new Set(first.target_words || []);
+          const matchedWords = new Set();
+          documents.forEach(document => (document.matched_words || []).forEach(word => matchedWords.add(word)));
+          const policyScore = targetWords.size ? (matchedWords.size / targetWords.size) * 100 : 0;
+          const reference = escapeText(first.policy_reference) +
+            (first.policy_number && first.policy_number !== first.policy_reference
+              ? '<br><span class="muted">Policy number: ' + escapeText(first.policy_number) + '</span>'
+              : '');
+          return documents.map((document, index) => {
+            const policyCells = index === 0
+              ? '<td class="policy-cell" rowspan="' + documents.length + '">' + reference + '</td>' +
+                scoreCell(policyScore, 'policy-cell').replace('<td', '<td rowspan="' + documents.length + '"')
+              : '';
+            return '<tr' + (index === 0 ? ' class="group-start"' : '') + '>' +
+              policyCells +
+              '<td>' + escapeText(document.document) + '</td>' +
+              scoreCell(document.confidence) +
+              '</tr>';
+          }).join('');
+        }).join('');
+      } catch (error) {
+        status.textContent = 'Unable to load confidence results: ' + error.message;
+        tbody.innerHTML = '<tr><td colspan="4">Confidence results unavailable.</td></tr>';
+      }
+    }
+
+    loadConfidence();
+  </script>
+</body>
+</html>
